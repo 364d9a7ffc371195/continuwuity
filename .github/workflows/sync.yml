@@ -12,5 +12,5 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.ssh_key }}
           crate-dist-action: ${{ github.repository }}@crate-dist
-          directories: "."
+          directories: "src/main"
           upstream-repo: "https://forgejo.ellis.link/continuwuation/continuwuity.git"
