@@ -1,0 +1,28 @@
+diff --git a/pycargoebuild/cargo.py b/pycargoebuild/cargo.py
+index 7a396e8..a4fcf83 100644
+--- a/pycargoebuild/cargo.py
++++ b/pycargoebuild/cargo.py
+@@ -82,7 +82,8 @@ class GitCrate(Crate):
+             return GitHost.GITLAB
+         if self.repository.startswith("https://gitlab."):
+             return GitHost.GITLAB_SELFHOSTED
+-        if self.repository.startswith("https://codeberg.org/"):
++        if self.repository.startswith(("https://codeberg.org/",
++                                       "https://forgejo.ellis.link/")):
+             return GitHost.GITEA
+         raise RuntimeError("Unsupported git crate source: "
+                            f"{self.repository}")
+diff --git a/test/test_cargo.py b/test/test_cargo.py
+index 303a243..020be6d 100644
+--- a/test/test_cargo.py
++++ b/test/test_cargo.py
+@@ -311,6 +311,9 @@ license = "MIT"
+       ("https://codeberg.org/danielrainer/fluent-ftl-tools/archive/"
+        "12345678.tar.gz"),
+       "fluent-ftl-tools-12345678.gt.tar.gz"),
++     ("https://forgejo.ellis.link/foo/bar", "12345678",
++      "https://forgejo.ellis.link/foo/bar/archive/12345678.tar.gz",
++      "bar-12345678.gt.tar.gz"),
+      ])
+ def test_git_crate_urls(repository, commit, download_url, filename):
+     crate = GitCrate("test", "0.1", repository, commit)
