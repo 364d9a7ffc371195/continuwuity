@@ -1,0 +1,20 @@
+
+name: Create crate dist
+on:
+  push:
+    tags:
+      - '**'
+
+jobs:
+  crate-dist:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create crate dist
+        uses: 364d9a7ffc371195/continuwuity@crate-dist
+        with:
+          directories: src/main
+          dist-filename: continuwuity-26.11.1-crates.tar.xz
+          run-cargo-update: false
+
